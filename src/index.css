@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--v-canvas);
+  --color-sidebar: var(--v-sidebar);
+  --color-surface: var(--v-surface);
+  --color-surface-elevated: var(--v-surface-elevated);
+  --color-surface-soft: var(--v-surface-soft);
+  --color-hover: var(--v-hover);
+  --color-ink: var(--v-ink);
+  --color-ink-secondary: var(--v-ink-secondary);
+  --color-ink-muted: var(--v-ink-muted);
+  --color-ink-subtle: var(--v-ink-subtle);
+  --color-line: var(--v-line);
+  --color-line-subtle: var(--v-line-subtle);
+  --color-line-strong: var(--v-line-strong);
+  --color-accent: var(--v-study-accent);
+  --color-code-bg: var(--v-code-bg);
+  --color-code-header: var(--v-code-header);
+  --color-error-bg: var(--v-error-bg);
+  --color-error-border: var(--v-error-border);
+  --color-error-ink: var(--v-error-ink);
+  --color-overlay: var(--v-overlay);
+}
+
+:root,
+[data-theme="dark"] {
+  --v-canvas: #0E1214;
+  --v-sidebar: #12171A;
+  --v-surface: #161D21;
+  --v-surface-elevated: #1D262B;
+  --v-surface-soft: #141A1E;
+  --v-hover: #1A2227;
+  --v-ink: #E8EEF0;
+  --v-ink-secondary: #C2CDD2;
+  --v-ink-muted: #8B9AA1;
+  --v-ink-subtle: #7D8D94;
+  --v-line: #242E34;
+  --v-line-subtle: #1E262B;
+  --v-line-strong: #324048;
+  --v-code-bg: #12181B;
+  --v-code-header: #171F23;
+  --v-error-bg: #261617;
+  --v-error-border: #522A2B;
+  --v-error-ink: #EBA8A6;
+  --v-overlay: rgba(5, 8, 9, 0.72);
+
+  --v-study-accent: #56B8B3;
+  --v-study-btn: #247370;
+  --v-study-tint: #132325;
+  --v-study-tint-border: #214245;
+
+  --v-creator-accent: #8CA4E0;
+  --v-creator-btn: #425694;
+  --v-creator-tint: #161C2B;
+  --v-creator-tint-border: #283452;
+
+  --v-safe-accent: #6DBB92;
+  --v-safe-btn: #2E6A4E;
+  --v-safe-tint: #13221C;
+  --v-safe-tint-border: #224034;
+
+  --v-video-accent: #E2B466;
+  --v-video-btn: #8F6422;
+  --v-video-tint: #231D12;
+  --v-video-tint-border: #4A3A1E;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --v-canvas: #F7F4EE;
+  --v-sidebar: #EFEBE2;
+  --v-surface: #FFFFFF;
+  --v-surface-elevated: #F2EEE5;
+  --v-surface-soft: #ECE7DC;
+  --v-hover: #E7E1D4;
+  --v-ink: #1A2327;
+  --v-ink-secondary: #35444B;
+  --v-ink-muted: #5A6A71;
+  --v-ink-subtle: #66757C;
+  --v-line: #DDD7CA;
+  --v-line-subtle: #E6E0D5;
+  --v-line-strong: #C5BDB0;
+  --v-code-bg: #F3EFE8;
+  --v-code-header: #EAE5D9;
+  --v-error-bg: #FDF1F0;
+  --v-error-border: #EBC3BF;
+  --v-error-ink: #9E322E;
+  --v-overlay: rgba(26, 35, 39, 0.36);
+
+  --v-study-accent: #1A6F6B;
+  --v-study-btn: #1D6E6A;
+  --v-study-tint: #E6F3F2;
+  --v-study-tint-border: #BADEDB;
+
+  --v-creator-accent: #3F5291;
+  --v-creator-btn: #3E518F;
+  --v-creator-tint: #ECEFF9;
+  --v-creator-tint-border: #C7D1EC;
+
+  --v-safe-accent: #276447;
+  --v-safe-btn: #2A684A;
+  --v-safe-tint: #E7F3EC;
+  --v-safe-tint-border: #BDDEC9;
+
+  --v-video-accent: #8F5F14;
+  --v-video-btn: #8A5B12;
+  --v-video-tint: #FBF3E4;
+  --v-video-tint-border: #E5CFA2;
+
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: var(--v-canvas);
+    color: var(--v-ink);
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    &:focus-visible {
+      outline: 2px solid var(--v-study-accent);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Smooth theme transition on major layout surfaces */
+.theme-surface {
+  transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Gentle compositor-only fade for streamed messages and content cards */
+@keyframes softRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-rise {
+  animation: softRise 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle fluid transition when switching workspace modes */
+@keyframes modeSwitch {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-mode-switch {
+  animation: modeSwitch 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Modal & drawer overlays */
+@keyframes modalBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdrop 200ms ease-out both;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes drawerSlideLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-slide-left {
+  animation: drawerSlideLeft 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes drawerSlideRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-slide-right {
+  animation: drawerSlideRight 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Crisp springy checkmark pop for 1-click Copy confirmation */
+@keyframes checkPop {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.65);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-check-pop {
+  animation: checkPop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes micPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(217, 83, 79, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(217, 83, 79, 0);
+  }
+}
+
+.animate-mic-pulse {
+  animation: micPulse 1.4s ease-in-out infinite;
+}
+
+/* Smooth reveal for Calm Action Plan card & staggered sections */
+@keyframes planReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-plan-reveal {
+  animation: planReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-gentle-pulse {
+  animation: gentlePulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-rise,
+  .animate-mode-switch,
+  .animate-modal-backdrop,
+  .animate-modal-pop,
+  .animate-drawer-slide-left,
+  .animate-drawer-slide-right,
+  .animate-check-pop,
+  .animate-mic-pulse,
+  .animate-plan-reveal,
+  .animate-gentle-pulse {
+    animation: none !important;
+  }
+  .theme-surface,
+  html,
+  body,
+  #root {
+    transition: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle custom scrollbars for calm desktop reading */
+.calm-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 154, 161, 0.28) transparent;
+}
+.calm-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.calm-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.calm-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(139, 154, 161, 0.25);
+  border-radius: 9999px;
+}
+.calm-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(139, 154, 161, 0.42);
+}

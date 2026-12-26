@@ -1,0 +1,6 @@
+{
+  "name": "Stillmind",
+  "description": "A calming AI companion for students and content creators with Study Helper, Creator Studio, and Safe Space modes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
